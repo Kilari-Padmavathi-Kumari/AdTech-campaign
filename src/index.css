@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  margin: 0;
+  overflow: auto;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Keep the application usable on wide, short mobile screens. */
+@media (orientation: landscape) and (max-width: 1023px) and (max-height: 600px) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .app-sidebar {
+    align-items: center;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .app-sidebar-brand {
+    flex-shrink: 0;
+    padding-bottom: 0;
+  }
+
+  .app-sidebar-brand-copy,
+  .app-sidebar-divider {
+    display: none;
+  }
+
+  .app-sidebar-nav {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    padding-block: 0;
+    scrollbar-width: thin;
+  }
+
+  .app-sidebar-nav > * {
+    flex-shrink: 0;
+  }
+
+  .app-sidebar-actions {
+    flex-shrink: 0;
+    padding-top: 0;
+  }
+
+  .app-sidebar-actions > div {
+    margin-top: 0;
+  }
+}
+
+.campaign-list-scrollbar {
+  scrollbar-color: lightslategray transparent;
+  scrollbar-width: thin;
+}
+
+.campaign-list-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.campaign-list-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.campaign-list-scrollbar::-webkit-scrollbar-thumb {
+  background-color: lightslategray;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+.campaign-list-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: slategray;
+}
+
+.number-input-no-spinner {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.number-input-no-spinner::-webkit-inner-spin-button,
+.number-input-no-spinner::-webkit-outer-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
