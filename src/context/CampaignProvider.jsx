@@ -4,6 +4,7 @@ import { useAuth } from "../auth/useAuth.js";
 import { DEFAULT_USERS } from "../data/users.js";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { seedCampaigns } from "../data/seed.js";
+import { getBannerAsset } from "../data/bannerAssets.js";
 
 const STORAGE_KEY = "campaigns";
 function getNumericDisplayId(index) {
@@ -32,8 +33,27 @@ export function CampaignProvider({ children }) {
   const { currentUser } = useAuth();
   const [allCampaigns, setCampaigns] = useLocalStorage(
     STORAGE_KEY,
-    seedCampaigns
+    []
   );
+
+  useEffect(() => {
+    setCampaigns((previousCampaigns) =>
+      previousCampaigns.map((campaign) => {
+        if (!campaign.bannerAssetId) return campaign;
+
+        const asset = getBannerAsset(campaign.bannerAssetId);
+        if (
+          campaign.bannerAssetId === asset.id &&
+          campaign.imageUrl === asset.imageUrl
+        ) {
+          return campaign;
+        }
+
+        return { ...campaign, bannerAssetId: asset.id, imageUrl: asset.imageUrl };
+      })
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const currentUserId = currentUser?.id;
   const isAdmin = currentUser?.role === "admin";
@@ -130,7 +150,7 @@ export function CampaignProvider({ children }) {
       return;
     }
 
-    setCampaigns(seedCampaigns);
+    setCampaigns(seedCampaigns.map((campaign) => ({ ...campaign })));
   }
 
   function deleteActiveCampaignsByOwner(ownerId) {

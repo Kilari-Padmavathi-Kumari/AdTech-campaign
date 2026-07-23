@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 
 import { useAuth } from "../../auth/useAuth.js";
 import { getUserInitial, getUserLabel } from "../../lib/userDisplay.js";
-import ThemeSwitcher from "../molecules/themeSwitcher.jsx";
+import ThemeSwitcher from "../common/ThemeSwitcher.jsx";
 
 export default function AppLayout() {
   const { currentUser, logout } = useAuth();
@@ -75,7 +75,7 @@ export default function AppLayout() {
                 logout();
                 navigate("/login", { replace: true });
                 showCenteredToast("Logged out successfully", {
-                  duration: 800,
+                  duration: 1800,
                 });
               }}
               className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
@@ -86,7 +86,7 @@ export default function AppLayout() {
         </div>
       ),
       {
-        duration: Infinity,
+        duration: 3000,
         position: "top-center",
         style: {
           left: "50%",
@@ -100,10 +100,10 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="app-shell flex min-h-screen flex-col overflow-visible bg-gray-100 text-gray-950 transition-colors dark:bg-slate-950 dark:text-slate-100 lg:h-screen lg:flex-row lg:overflow-hidden">
-      <aside className="app-sidebar sticky top-0 z-40 flex shrink-0 flex-col border-b border-gray-200 bg-white p-3 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 sm:p-4 lg:static lg:h-screen lg:w-64 lg:border-b-0 lg:border-r lg:p-5">
+    <div className="app-shell flex min-h-screen flex-col overflow-visible bg-gradient-to-br from-emerald-50 via-amber-50 to-rose-50 text-gray-950 transition-colors dark:from-zinc-950 dark:via-emerald-950 dark:to-stone-950 dark:text-slate-100 lg:h-screen lg:flex-row lg:overflow-hidden">
+      <aside className="app-sidebar sticky top-0 z-40 flex shrink-0 flex-col border-b border-emerald-100 bg-white/85 p-3 shadow-sm backdrop-blur transition-colors dark:border-emerald-900 dark:bg-zinc-950/85 sm:p-4 lg:static lg:h-screen lg:w-64 lg:border-b-0 lg:border-r lg:p-5">
         <div className="app-sidebar-brand flex items-center gap-3 pb-3 sm:pb-4 lg:pb-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white lg:h-12 lg:w-12 lg:text-base">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-600 to-amber-500 text-sm font-bold text-white shadow-md shadow-emerald-600/30 lg:h-12 lg:w-12 lg:text-base">
             ACM
           </div>
 
@@ -123,7 +123,7 @@ export default function AppLayout() {
 
         <nav className="app-sidebar-nav grid grid-cols-[repeat(5,max-content)] gap-2 overflow-x-auto py-3 sm:grid-cols-[repeat(6,max-content)] lg:flex lg:flex-1 lg:flex-col lg:overflow-visible lg:py-4">
           <div className="col-span-full flex min-w-0 items-center gap-3 rounded-lg bg-gray-50 p-2 dark:bg-slate-800/70 sm:p-3 lg:col-auto">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold uppercase text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold uppercase text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200">
               {getUserInitial(currentUser)}
             </div>
 
@@ -142,7 +142,7 @@ export default function AppLayout() {
             className={({ isActive }) =>
               `flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm sm:gap-3 sm:text-base lg:justify-start ${
                 isActive
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-emerald-600 text-white"
                   : "text-gray-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
               }`
             }
@@ -157,7 +157,7 @@ export default function AppLayout() {
             className={({ isActive }) =>
               `flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm sm:gap-3 sm:text-base lg:justify-start ${
                 isActive || isCampaignsActive
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-emerald-600 text-white"
                   : "text-gray-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
               }`
             }
@@ -172,7 +172,7 @@ export default function AppLayout() {
               className={({ isActive }) =>
                 `flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm sm:gap-3 sm:text-base lg:justify-start ${
                   isActive
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-emerald-600 text-white"
                     : "text-gray-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`
               }
@@ -194,7 +194,7 @@ export default function AppLayout() {
                   isActive ||
                   activeNav ===
                     (currentUser?.role === "superadmin" ? "super-admin" : "admin")
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-emerald-600 text-white"
                     : "text-gray-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`
               }
@@ -232,3 +232,4 @@ export default function AppLayout() {
     </div>
   );
 }
+

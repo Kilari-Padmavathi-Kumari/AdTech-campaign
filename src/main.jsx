@@ -4,8 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import App from "./App.jsx";
-import { AuthProvider } from "./auth/auth.jsx";
-import { CampaignProvider } from "./state/contextProvider.jsx";
+import { AuthProvider } from "./auth/AuthProvider.jsx";
+import { CampaignProvider } from "./context/CampaignProvider.jsx";
 
 import "./index.css";
 
@@ -18,12 +18,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Toaster
             position="top-right"
             toastOptions={{
-              duration: 800,
+              duration: 1800,
               success: {
-                duration: 800,
+                duration: 1800,
               },
               error: {
-                duration: 1200,
+                duration: 2500,
               },
               style: {
                 borderRadius: "8px",

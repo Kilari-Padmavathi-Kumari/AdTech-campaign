@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { Edit, Trash2 } from "lucide-react";
 
-import StatusBadge from "../atoms/statusBadge.jsx";
+import StatusLabel from "./StatusLabel.jsx";
 
-export default function AdminCampaignCard({
+export default function UserCampaignCard({
   campaign,
   formatCurrency,
   canManage = false,
+  canToggleStatus = false,
   editState,
   onDeleteCampaign,
   onStatusChange,
@@ -24,7 +25,7 @@ export default function AdminCampaignCard({
             {campaign.name}
           </h3>
         </div>
-        {canManage ? (
+        {canToggleStatus ? (
           <select
             value={status}
             onChange={(event) => onStatusChange(campaign.id, event.target.value)}
@@ -34,7 +35,7 @@ export default function AdminCampaignCard({
             <option value="paused">Paused</option>
           </select>
         ) : (
-          <StatusBadge status={campaign.status} className="w-fit shrink-0" />
+          <StatusLabel status={campaign.status} className="w-fit shrink-0" />
         )}
       </div>
 

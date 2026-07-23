@@ -9,6 +9,7 @@ import {
   Lock,
   Mail,
   Megaphone,
+  UserRound,
   Shield,
   User,
 } from "lucide-react";
@@ -19,24 +20,18 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEMO_ACCOUNTS = [
   {
     role: "User",
-    email: "user@adtech.com",
-    password: "user123",
     icon: User,
     accent:
-      "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400",
+      "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
   },
   {
     role: "Admin",
-    email: "admin@adtech.com",
-    password: "admin@123",
     icon: Shield,
     accent:
-      "bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400",
+      "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400",
   },
   {
     role: "Super Admin",
-    email: "superadmin@adtech.com",
-    password: "superadmin@123",
     icon: Crown,
     accent:
       "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
@@ -44,14 +39,16 @@ const DEMO_ACCOUNTS = [
 ];
 
 export default function Login() {
-  const { currentUser, isAuthenticated, login } = useAuth();
+  const { currentUser, isAuthenticated, login, signup } = useAuth();
   const navigate = useNavigate();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSignup, setIsSignup] = useState(false);
 
   function getRoleRedirect(role) {
     return ["admin", "superadmin"].includes(role) ? "/admin" : "/";
@@ -67,6 +64,12 @@ export default function Login() {
     setFormError("");
   }
 
+  function updateName(value) {
+    setName(value);
+    setErrors((currentErrors) => ({ ...currentErrors, name: "" }));
+    setFormError("");
+  }
+
   function updatePassword(value) {
     setPassword(value);
     setErrors((currentErrors) => ({ ...currentErrors, password: "" }));
@@ -77,7 +80,12 @@ export default function Login() {
     e.preventDefault();
 
     const nextErrors = {};
+    const trimmedName = name.trim();
     const trimmedEmail = email.trim();
+
+    if (isSignup && trimmedName === "") {
+      nextErrors.name = "Name is required";
+    }
 
     if (trimmedEmail === "") {
       nextErrors.email = "Email is required";
@@ -95,7 +103,9 @@ export default function Login() {
     }
 
     setIsSubmitting(true);
-    const result = login(trimmedEmail, password);
+    const result = isSignup
+      ? signup(trimmedName, trimmedEmail, password)
+      : login(trimmedEmail, password);
     setIsSubmitting(false);
 
     if (!result.ok) {
@@ -103,32 +113,38 @@ export default function Login() {
       return;
     }
 
-    toast.success("Logged in successfully");
+    toast.dismiss("auth-success");
+    toast.success(isSignup ? "Account created successfully" : "Logged in successfully", {
+      id: "auth-success",
+      duration: 1800,
+    });
     navigate(getRoleRedirect(result.user.role), { replace: true });
   }
 
   const inputBaseClassName =
-    "w-full rounded-lg border bg-white py-3 pl-11 pr-4 text-gray-900 shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 dark:bg-slate-950 dark:text-slate-100";
+    "w-full rounded-lg border bg-white py-3 pl-11 pr-4 text-gray-900 shadow-sm outline-none transition focus:ring-2 focus:ring-emerald-500/40 dark:bg-slate-950 dark:text-slate-100";
 
   function getInputClassName(fieldName) {
     return errors[fieldName]
       ? `${inputBaseClassName} border-red-400 focus:border-red-500 dark:border-red-500`
-      : `${inputBaseClassName} border-gray-200 focus:border-indigo-500 dark:border-slate-700`;
+      : `${inputBaseClassName} border-gray-200 focus:border-emerald-500 dark:border-slate-700`;
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-slate-100 via-indigo-50 to-slate-100 p-3 text-gray-950 transition-colors dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100 sm:p-6">
+    <div className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-emerald-50 via-amber-50 to-rose-50 p-3 text-gray-950 transition-colors dark:from-zinc-950 dark:via-emerald-950 dark:to-stone-950 dark:text-slate-100 sm:p-6">
       <div className="w-full max-w-md space-y-6">
         <div className="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-black/5 dark:bg-slate-900 dark:ring-white/10 sm:p-8">
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/30">
               <Megaphone size={28} />
             </div>
             <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
               AdTech Campaign Manager
             </h1>
             <p className="mt-2 text-sm text-gray-500 dark:text-slate-400">
-              Welcome Back! Sign in to continue.
+              {isSignup
+                ? "Create a user account to continue."
+                : "Welcome Back! Sign in to continue."}
             </p>
           </div>
 
@@ -140,6 +156,35 @@ export default function Login() {
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            {isSignup && (
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+                  Name
+                </label>
+                <div className="relative">
+                  <UserRound
+                    size={18}
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => updateName(e.target.value)}
+                    placeholder="Enter your name"
+                    className={getInputClassName("name")}
+                    autoComplete="name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "signup-name-error" : undefined}
+                  />
+                </div>
+                {errors.name && (
+                  <p id="signup-name-error" className="mt-1.5 text-sm font-medium text-red-600">
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
                 Email
@@ -206,11 +251,30 @@ export default function Login() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full rounded-lg bg-emerald-600 py-3 font-semibold text-white shadow-md shadow-emerald-600/25 transition hover:bg-emerald-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {isSubmitting ? "Signing in…" : "Login"}
+              {isSubmitting
+                ? isSignup
+                  ? "Creating..."
+                  : "Signing in..."
+                : isSignup
+                  ? "Create Account"
+                  : "Login"}
             </button>
           </form>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsSignup((value) => !value);
+              setName("");
+              setErrors({});
+              setFormError("");
+            }}
+            className="mt-4 w-full text-center text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
+          >
+            {isSignup ? "Already have an account? Login" : "Create new user account"}
+          </button>
         </div>
 
         <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 dark:bg-slate-900 dark:ring-white/10 sm:p-6">
@@ -240,3 +304,4 @@ export default function Login() {
     </div>
   );
 }
+

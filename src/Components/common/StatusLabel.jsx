@@ -8,7 +8,7 @@ function formatStatus(status) {
   return normalizedStatus.charAt(0).toUpperCase() + normalizedStatus.slice(1);
 }
 
-export default function StatusBadge({ status, className = "" }) {
+export default function StatusLabel({ status, className = "" }) {
   const normalizedStatus = String(status).toLowerCase();
 
   return (
@@ -21,3 +21,4 @@ export default function StatusBadge({ status, className = "" }) {
     </span>
   );
 }
+

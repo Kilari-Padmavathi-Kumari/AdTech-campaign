@@ -1,25 +1,24 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { PlusCircle, Search, UserPlus } from "lucide-react";
+import { PlusCircle, Search } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { useAuth } from "../../auth/useAuth.js";
 import { useCampaigns } from "../../hooks/useCampaigns.js";
 import { formatCurrency } from "../../lib/formatter.js";
 import { getUserLabel } from "../../lib/userDisplay.js";
-import EmptyState from "../atoms/empty.jsx";
-import StatCard from "../atoms/statCard.jsx";
-import AdminCampaignCard from "../molecules/adminCampaignCard.jsx";
-import AdminUserCard from "../molecules/adminUserCard.jsx";
-import AddUserModal from "../organisms/addUserModal.jsx";
-import AdminCampaignsTable from "../organisms/adminCampaignsTable.jsx";
-import AdminUsersTable from "../organisms/adminUsersTable.jsx";
-import BarChart from "../organisms/barChart.jsx";
-import BudgetDonutChart from "../organisms/donutChart.jsx";
+import EmptyState from "../common/EmptyState.jsx";
+import DashboardStatCard from "../common/DashboardStatCard.jsx";
+import UserCampaignCard from "../common/UserCampaignCard.jsx";
+import UserSummaryCard from "../common/UserSummaryCard.jsx";
+import UserCampaignTable from "../common/UserCampaignTable.jsx";
+import UserSummaryTable from "../common/UserSummaryTable.jsx";
+import AddUserFormModal from "../common/AddUserFormModal.jsx";
+import TopCampaignBarChart from "../common/TopCampaignBarChart.jsx";
 
 export default function AdminDashboard({ showAnalytics = true }) {
   const location = useLocation();
-  const { users, currentUser, changeUserRole, deleteUser } = useAuth();
+  const { users, currentUser, deleteUser } = useAuth();
   const {
     allCampaigns,
     deleteCampaign,
@@ -29,22 +28,14 @@ export default function AdminDashboard({ showAnalytics = true }) {
   } = useCampaigns();
   const [search, setSearch] = useState("");
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [selectedStatus, setSelectedStatus] = useState("active");
-  const [budgetGroup, setBudgetGroup] = useState("platform");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const isSuperAdmin = currentUser?.role === "superadmin";
+  const isAdmin = currentUser?.role === "admin";
+  const canToggleStatus = isAdmin || isSuperAdmin;
   const editState =
     location.pathname === "/super-admin"
       ? { activeNav: "super-admin" }
       : { activeNav: "admin" };
-  const statusOptions = [
-    { label: "Active", value: "active" },
-    { label: "Paused", value: "paused" },
-  ];
-  const budgetGroups = [
-    { label: "Platform", value: "platform" },
-    { label: "Age", value: "ageGroup" },
-  ];
   const regularUsers = useMemo(
     () => users.filter((user) => user.role !== "superadmin"),
     [users]
@@ -108,41 +99,6 @@ export default function AdminDashboard({ showAnalytics = true }) {
     .filter((campaign) => String(campaign.status).toLowerCase() === "active")
     .sort((a, b) => Number(b.budget || 0) - Number(a.budget || 0))
     .slice(0, 5);
-  const filteredStatusCampaigns = analyticsCampaigns.filter(
-    (campaign) => String(campaign.status).toLowerCase() === selectedStatus
-  );
-  const groupedBudgets = filteredStatusCampaigns.reduce((groups, campaign) => {
-    const groupName = campaign[budgetGroup] || "Not Set";
-
-    if (!groups[groupName]) {
-      groups[groupName] = {
-        name: groupName,
-        budget: 0,
-        campaigns: [],
-      };
-    }
-
-    groups[groupName].budget += Number(campaign.budget || 0);
-    groups[groupName].campaigns.push(campaign);
-
-    return groups;
-  }, {});
-  const budgetBreakdown = Object.values(groupedBudgets);
-  const filteredBudget = budgetBreakdown.reduce(
-    (sum, item) => sum + item.budget,
-    0
-  );
-
-  function handleRoleChange(userId, role) {
-    const result = changeUserRole(userId, role);
-
-    if (!result.ok) {
-      toast.error(result.message);
-      return;
-    }
-
-    toast.success(role === "admin" ? "User promoted to admin" : "Admin demoted to user");
-  }
 
   function handleDeleteUser(userId) {
     const user = userById[userId];
@@ -296,9 +252,66 @@ export default function AdminDashboard({ showAnalytics = true }) {
 
   function handleResetDefaultMockData() {
     resetDefaultMockData();
-    setSelectedUserId(null);
+    setSelectedUserId(showAnalytics ? null : "admin-1");
     setSearch("");
-    toast.success("Default mock data restored");
+    toast.success("Mock data restored successfully.");
+  }
+
+  function confirmResetDefaultMockData() {
+    toast.custom(
+      (toastItem) => (
+        <div
+          className="pointer-events-auto w-80 max-w-[calc(100vw-2rem)] rounded-lg bg-white p-4 shadow-xl dark:bg-slate-900"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <h2 className="font-bold text-gray-900 dark:text-slate-100">
+            Reset Mock Data
+          </h2>
+          <p className="mt-2 text-sm text-gray-600 dark:text-slate-300">
+            {
+              "This will load the default sample campaigns into the application. Continue?"
+            }
+          </p>
+
+          <div className="mt-4 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toast.dismiss(toastItem.id);
+              }}
+              className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toast.dismiss(toastItem.id);
+                handleResetDefaultMockData();
+              }}
+              className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+      ),
+      {
+        duration: Infinity,
+        position: "top-center",
+        style: {
+          left: "50%",
+          margin: 0,
+          position: "fixed",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+        },
+      }
+    );
   }
 
   return (
@@ -314,20 +327,9 @@ export default function AdminDashboard({ showAnalytics = true }) {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          {isSuperAdmin && (
-            <button
-              type="button"
-              onClick={() => setIsAddUserOpen(true)}
-              className="flex items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300 dark:hover:bg-indigo-500/20"
-            >
-              <UserPlus size={18} />
-              Add User
-            </button>
-          )}
-
           <Link
             to="/campaigns/new"
-            className="flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow transition hover:bg-indigo-700"
+            className="flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow transition hover:bg-emerald-700"
           >
             <PlusCircle size={18} />
             Create Campaign
@@ -336,7 +338,17 @@ export default function AdminDashboard({ showAnalytics = true }) {
           {isSuperAdmin && (
             <button
               type="button"
-              onClick={handleResetDefaultMockData}
+              onClick={() => setIsAddUserOpen(true)}
+              className="flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow transition hover:bg-emerald-700"
+            >
+              Add User
+            </button>
+          )}
+
+          {isSuperAdmin && (
+            <button
+              type="button"
+              onClick={confirmResetDefaultMockData}
               className="rounded-lg border border-gray-300 px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Reset Mock Data
@@ -345,17 +357,17 @@ export default function AdminDashboard({ showAnalytics = true }) {
         </div>
       </div>
 
-      {isAddUserOpen && <AddUserModal onClose={() => setIsAddUserOpen(false)} />}
+      {isAddUserOpen && <AddUserFormModal onClose={() => setIsAddUserOpen(false)} />}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total Users" value={regularUsers.length} />
-        <StatCard label="Total Campaigns" value={analyticsCampaigns.length} />
-        <StatCard label="Active Campaigns" value={activeCampaigns} />
-        <StatCard label="Total Budget" value={formatCurrency(totalBudget)} />
+        <DashboardStatCard label="Total Users" value={regularUsers.length} />
+        <DashboardStatCard label="Total Campaigns" value={analyticsCampaigns.length} />
+        <DashboardStatCard label="Active Campaigns" value={activeCampaigns} />
+        <DashboardStatCard label="Total Budget" value={formatCurrency(totalBudget)} />
       </div>
 
       {showDashboardAnalytics && (
-        <section className="mt-6 grid min-h-0 grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="mt-6 grid min-h-0 grid-cols-1 gap-6">
           <div className="flex min-h-[340px] flex-col rounded-lg bg-white p-4 shadow dark:bg-slate-900 sm:min-h-[420px] sm:p-5">
             <h2 className="mb-6 shrink-0 text-xl font-semibold">
               Top 5 Active Campaigns
@@ -363,52 +375,15 @@ export default function AdminDashboard({ showAnalytics = true }) {
 
             {topCampaigns.length > 0 ? (
               <div className="min-h-[260px] flex-1 sm:min-h-[320px]">
-                <BarChart data={topCampaigns} />
+                <TopCampaignBarChart data={topCampaigns} />
               </div>
             ) : (
               <EmptyState
-                title="No Campaigns"
+                title="No Campaigns Found"
                 message="Top active campaigns will appear here after active campaigns are created."
                 className="border-0 bg-transparent p-6 text-gray-400 dark:bg-transparent dark:text-slate-500"
               />
             )}
-          </div>
-
-          <div className="flex min-h-[340px] flex-col overflow-visible rounded-lg bg-white p-4 shadow dark:bg-slate-900 sm:min-h-[420px] sm:p-5">
-            <div className="mb-6 flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-lg font-semibold sm:text-xl">
-                Budget Breakdown By{" "}
-                {budgetGroup === "platform" ? "Platform" : "Age"}
-              </h2>
-
-              <div className="w-full sm:w-40">
-                <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
-                  Group By
-                  <select
-                    value={budgetGroup}
-                    onChange={(event) => setBudgetGroup(event.target.value)}
-                    className="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium normal-case tracking-normal text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                  >
-                    {budgetGroups.map((group) => (
-                      <option key={group.value} value={group.value}>
-                        {group.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <div className="min-h-[260px] flex-1 overflow-visible sm:min-h-[320px]">
-              <BudgetDonutChart
-                data={budgetBreakdown}
-                totalBudget={filteredBudget}
-                groupBy={budgetGroup}
-                selectedStatus={selectedStatus}
-                statusOptions={statusOptions}
-                onStatusChange={setSelectedStatus}
-              />
-            </div>
           </div>
         </section>
       )}
@@ -427,7 +402,7 @@ export default function AdminDashboard({ showAnalytics = true }) {
                     setSelectedUserId(null);
                     setSearch("");
                   }}
-                  className="mt-1 text-sm font-semibold text-indigo-600 hover:underline"
+                  className="mt-1 text-sm font-semibold text-emerald-600 hover:underline"
                 >
                   Back to users
                 </button>
@@ -445,7 +420,7 @@ export default function AdminDashboard({ showAnalytics = true }) {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search selected user's campaigns"
-                  className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 />
               </label>
             )}
@@ -454,12 +429,11 @@ export default function AdminDashboard({ showAnalytics = true }) {
           {!selectedUser && (
             <div className="grid min-w-0 gap-3 md:grid-cols-2 xl:hidden">
               {userSummaries.map((user) => (
-                <AdminUserCard
+                <UserSummaryCard
                   key={user.id}
                   user={user}
                   isSuperAdmin={isSuperAdmin}
                   onSelectUser={setSelectedUserId}
-                  onRoleChange={handleRoleChange}
                   onDeleteUser={confirmDeleteUser}
                 />
               ))}
@@ -467,11 +441,10 @@ export default function AdminDashboard({ showAnalytics = true }) {
           )}
 
           {!selectedUser && (
-            <AdminUsersTable
+            <UserSummaryTable
               users={userSummaries}
               isSuperAdmin={isSuperAdmin}
               onSelectUser={setSelectedUserId}
-              onRoleChange={handleRoleChange}
               onDeleteUser={confirmDeleteUser}
             />
           )}
@@ -489,11 +462,12 @@ export default function AdminDashboard({ showAnalytics = true }) {
             <div>
               <div className="grid min-w-0 gap-3 md:grid-cols-2 xl:hidden">
                 {filteredCampaigns.map((campaign) => (
-                  <AdminCampaignCard
+                  <UserCampaignCard
                     key={campaign.id}
                     campaign={campaign}
                     formatCurrency={formatCurrency}
                     canManage={isSuperAdmin}
+                    canToggleStatus={canToggleStatus}
                     editState={editState}
                     onDeleteCampaign={confirmDeleteCampaign}
                     onStatusChange={handleCampaignStatusChange}
@@ -501,10 +475,11 @@ export default function AdminDashboard({ showAnalytics = true }) {
                 ))}
               </div>
 
-              <AdminCampaignsTable
+              <UserCampaignTable
                 campaigns={filteredCampaigns}
                 formatCurrency={formatCurrency}
                 canManage={isSuperAdmin}
+                canToggleStatus={canToggleStatus}
                 editState={editState}
                 onDeleteCampaign={confirmDeleteCampaign}
                 onStatusChange={handleCampaignStatusChange}
@@ -517,3 +492,4 @@ export default function AdminDashboard({ showAnalytics = true }) {
     </div>
   );
 }
+

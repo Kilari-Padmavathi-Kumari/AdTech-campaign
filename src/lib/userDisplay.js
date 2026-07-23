@@ -14,11 +14,11 @@ export function getUserLabel(user) {
     return "Unknown user";
   }
 
-  if (user.role === "superadmin") {
-    return "Super Admin";
+  if (user.name) {
+    return user.name;
   }
 
-  return capitalizeName(getNameFromEmail(user.username));
+  return capitalizeName(getNameFromEmail(user.email || user.username));
 }
 
 export function getUserInitial(user) {
@@ -27,4 +27,16 @@ export function getUserInitial(user) {
   }
 
   return getUserLabel(user).charAt(0).toUpperCase() || "U";
+}
+
+export function getRoleLabel(role) {
+  if (role === "superadmin") {
+    return "Super Admin";
+  }
+
+  if (role === "admin") {
+    return "Admin";
+  }
+
+  return "User";
 }

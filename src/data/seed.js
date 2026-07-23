@@ -11,8 +11,8 @@ export const seedCampaigns = [
     ageGroup: "25-34",
     budget: 125000,
     status: "active",
-    bannerAssetId: "search-growth",
-    imageUrl: getBannerAsset("search-growth").imageUrl,
+    bannerAssetId: "search-campaign",
+    imageUrl: getBannerAsset("search-campaign").imageUrl,
     createdAt: "2026-07-01T09:00:00.000Z",
   },
   {
@@ -25,8 +25,8 @@ export const seedCampaigns = [
     ageGroup: "18-24",
     budget: 90000,
     status: "active",
-    bannerAssetId: "creator-wave",
-    imageUrl: getBannerAsset("creator-wave").imageUrl,
+    bannerAssetId: "social-boost",
+    imageUrl: getBannerAsset("social-boost").imageUrl,
     createdAt: "2026-07-02T10:30:00.000Z",
   },
   {
@@ -39,8 +39,8 @@ export const seedCampaigns = [
     ageGroup: "35+",
     budget: 180000,
     status: "paused",
-    bannerAssetId: "b2b-pulse",
-    imageUrl: getBannerAsset("b2b-pulse").imageUrl,
+    bannerAssetId: "business-growth",
+    imageUrl: getBannerAsset("business-growth").imageUrl,
     createdAt: "2026-07-03T15:15:00.000Z",
   },
 ];

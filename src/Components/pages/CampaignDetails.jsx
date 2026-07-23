@@ -55,7 +55,7 @@ export default function CampaignDetail() {
             <>
               <Link
                 to={`/campaigns/${campaign.id}/edit`}
-                className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-white transition hover:bg-indigo-700"
+                className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-white transition hover:bg-emerald-700"
               >
                 <Edit size={18} />
                 Edit
@@ -154,3 +154,4 @@ export default function CampaignDetail() {
     </div>
   );
 }
+

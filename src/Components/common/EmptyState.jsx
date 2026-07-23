@@ -12,3 +12,4 @@ export default function EmptyState({ title, message, className = "" }) {
     </div>
   );
 }
+

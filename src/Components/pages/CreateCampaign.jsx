@@ -121,7 +121,7 @@ export default function CreateCampaign() {
             <select
               value={assignedUserId}
               onChange={(e) => setAssignedUserId(e.target.value)}
-              className="w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="">Select User</option>
               {assignableUsers.map((user) => (
@@ -149,7 +149,7 @@ export default function CreateCampaign() {
             className={`w-full rounded-md border p-3 focus:outline-none ${
               isDuplicateName
                 ? "border-red-500 bg-red-50 text-red-700 focus:border-red-500 dark:bg-red-950/40 dark:text-red-200"
-                : "border-gray-300 bg-white text-gray-900 focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                : "border-gray-300 bg-white text-gray-900 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             }`}
           />
 
@@ -174,7 +174,7 @@ export default function CreateCampaign() {
             onChange={(e) =>
               setPlatform(e.target.value)
             }
-            className="w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">Select Platform</option>
             <option>Google Search</option>
@@ -194,7 +194,7 @@ export default function CreateCampaign() {
             onChange={(e) =>
               setAgeGroup(e.target.value)
             }
-            className="w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">Select Audience</option>
             <option>18-24</option>
@@ -219,7 +219,7 @@ export default function CreateCampaign() {
               )
             }
             placeholder="Enter budget in Rupees"
-            className="number-input-no-spinner w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="number-input-no-spinner w-full rounded-md border border-gray-300 bg-white p-3 text-gray-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           />
 
           <p className="mt-2 text-sm text-gray-500 dark:text-slate-400">
@@ -242,8 +242,8 @@ export default function CreateCampaign() {
                   onClick={() => setSelectedBannerAssetId(asset.id)}
                   className={`overflow-hidden rounded-lg border-2 text-left transition ${
                     isSelected
-                      ? "border-indigo-600 ring-2 ring-indigo-200 dark:ring-indigo-900"
-                      : "border-gray-200 hover:border-indigo-300 dark:border-slate-700"
+                      ? "border-emerald-600 ring-2 ring-emerald-200 dark:ring-emerald-900"
+                      : "border-gray-200 hover:border-emerald-300 dark:border-slate-700"
                   }`}
                   aria-pressed={isSelected}
                 >
@@ -262,7 +262,7 @@ export default function CreateCampaign() {
         </div>
         <button
           type="submit"
-          className="w-full rounded-lg bg-indigo-600 p-3 text-white transition hover:bg-indigo-700"
+          className="w-full rounded-lg bg-emerald-600 p-3 text-white transition hover:bg-emerald-700"
         >
           Save Campaign
         </button>
@@ -270,3 +270,4 @@ export default function CreateCampaign() {
     </div>
   );
 }
+

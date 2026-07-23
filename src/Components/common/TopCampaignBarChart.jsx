@@ -11,15 +11,28 @@ import {
 
 import { formatCurrency } from "../../lib/formatter.js";
 
+const tailwindColors = {
+  emerald500: "#10b981",
+  teal400: "#2dd4bf",
+  amber500: "#f59e0b",
+  orange400: "#fb923c",
+  rose500: "#f43f5e",
+  rose400: "#fb7185",
+  teal500: "#14b8a6",
+  lime500: "#84cc16",
+  orange600: "#ea580c",
+  yellow400: "#facc15",
+};
+
 const BAR_COLORS = [
-  ["#3b82f6", "#22d3ee"],
-  ["#f43f5e", "#f472b6"],
-  ["#10b981", "#2dd4bf"],
-  ["#f59e0b", "#fb923c"],
-  ["#8b5cf6", "#6366f1"],
+  [tailwindColors.emerald500, tailwindColors.teal400],
+  [tailwindColors.amber500, tailwindColors.orange400],
+  [tailwindColors.rose500, tailwindColors.rose400],
+  [tailwindColors.teal500, tailwindColors.lime500],
+  [tailwindColors.orange600, tailwindColors.yellow400],
 ];
 
-export default function BarChart({ data }) {
+export default function TopCampaignBarChart({ data }) {
   const [hoveredCampaign, setHoveredCampaign] = useState(null);
   const chartData = data.map((campaign) => ({
     ...campaign,
@@ -96,7 +109,7 @@ export default function BarChart({ data }) {
   }
 
   return (
-    <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-lg bg-slate-50 p-3 dark:bg-slate-950 sm:p-4">
+    <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-lg bg-emerald-50/60 p-3 dark:bg-emerald-950/20 sm:p-4">
       <div className="mb-5 flex shrink-0 items-center justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
@@ -183,13 +196,13 @@ export default function BarChart({ data }) {
 
       {hoveredCampaign && (
         <div className="absolute right-4 top-20 z-10 w-56 rounded-lg border border-gray-200 bg-white p-3 text-sm shadow-xl dark:border-slate-700 dark:bg-slate-900">
-          <p className="font-bold text-violet-600">
+          <p className="font-bold text-emerald-700">
             {hoveredCampaign.name}
           </p>
           <p className="mt-1 font-semibold text-emerald-600">
             Budget: {formatCurrency(hoveredCampaign.budget)}
           </p>
-          <p className="text-sky-600">
+          <p className="text-amber-600">
             Platform: {hoveredCampaign.platform}
           </p>
           <p className="text-rose-600">
@@ -200,3 +213,4 @@ export default function BarChart({ data }) {
     </div>
   );
 }
+

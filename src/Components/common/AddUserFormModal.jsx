@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Eye, EyeOff, UserPlus, X } from "lucide-react";
+import { Eye, EyeOff, X } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../auth/useAuth.js";
 
-export default function AddUserModal({ onClose }) {
+export default function AddUserFormModal({ onClose }) {
   const { addUser } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -41,12 +41,12 @@ export default function AddUserModal({ onClose }) {
   }
 
   const inputClassName =
-    "w-full rounded-lg border bg-white p-3 text-gray-900 shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 dark:bg-slate-950 dark:text-slate-100";
+    "w-full rounded-lg border bg-white p-3 text-gray-900 shadow-sm outline-none transition focus:ring-2 focus:ring-emerald-500/40 dark:bg-slate-950 dark:text-slate-100";
 
   function getInputClassName(fieldName) {
     return errors[fieldName]
       ? `${inputClassName} border-red-400 focus:border-red-500 dark:border-red-500`
-      : `${inputClassName} border-gray-200 focus:border-indigo-500 dark:border-slate-700`;
+      : `${inputClassName} border-gray-200 focus:border-emerald-500 dark:border-slate-700`;
   }
 
   return (
@@ -54,9 +54,6 @@ export default function AddUserModal({ onClose }) {
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
         <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
-              <UserPlus size={20} />
-            </span>
             <h2 className="text-lg font-bold text-gray-900 dark:text-slate-100">
               Add User
             </h2>
@@ -138,7 +135,7 @@ export default function AddUserModal({ onClose }) {
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="user">User</option>
               <option value="admin">Admin</option>
@@ -155,7 +152,7 @@ export default function AddUserModal({ onClose }) {
             </button>
             <button
               type="submit"
-              className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white shadow transition hover:bg-indigo-700"
+              className="w-full rounded-lg bg-emerald-600 py-3 text-sm font-semibold text-white shadow transition hover:bg-emerald-700"
             >
               Add User
             </button>
@@ -165,3 +162,4 @@ export default function AddUserModal({ onClose }) {
     </div>
   );
 }
+

@@ -1,20 +1,32 @@
 export const DEFAULT_USERS = [
   {
     id: "user-1",
+    name: "Padma",
+    email: "padma@adtech.com",
     username: "user@adtech.com",
-    password: "user123",
+    password: "123456",
     role: "user",
+    status: "active",
+    createdAt: "2026-07-01T09:00:00.000Z",
   },
   {
     id: "admin-1",
+    name: "Admin",
+    email: "admin@adtech.com",
     username: "admin@adtech.com",
     password: "admin@123",
     role: "admin",
+    status: "active",
+    createdAt: "2026-07-01T09:00:00.000Z",
   },
   {
     id: "superadmin-1",
+    name: "Super Admin",
+    email: "superadmin@adtech.com",
     username: "superadmin@adtech.com",
     password: "superadmin@123",
     role: "superadmin",
+    status: "active",
+    createdAt: "2026-07-01T09:00:00.000Z",
   },
 ];

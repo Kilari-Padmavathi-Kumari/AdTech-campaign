@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { Edit, Trash2 } from "lucide-react";
 
-import StatusBadge from "../atoms/statusBadge.jsx";
+import StatusLabel from "./StatusLabel.jsx";
 
-export default function AdminCampaignsTable({
+export default function UserCampaignTable({
   campaigns,
   formatCurrency,
   canManage = false,
+  canToggleStatus = false,
   editState,
   onDeleteCampaign,
   onStatusChange,
@@ -46,7 +47,7 @@ export default function AdminCampaignsTable({
                   {formatCurrency(campaign.budget)}
                 </td>
                 <td className="p-4 text-center">
-                  {canManage ? (
+                  {canToggleStatus ? (
                     <select
                       value={status}
                       onChange={(event) =>
@@ -58,7 +59,7 @@ export default function AdminCampaignsTable({
                       <option value="paused">Paused</option>
                     </select>
                   ) : (
-                    <StatusBadge status={campaign.status} />
+                    <StatusLabel status={campaign.status} />
                   )}
                 </td>
                 <td className="p-4">
@@ -99,3 +100,4 @@ export default function AdminCampaignsTable({
     </div>
   );
 }
+

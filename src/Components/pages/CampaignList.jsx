@@ -6,7 +6,7 @@ import { useAuth } from "../../auth/useAuth.js";
 import { useCampaigns } from "../../hooks/useCampaigns.js";
 import { formatCurrency } from "../../lib/formatter.js";
 import { getBannerAsset } from "../../data/bannerAssets.js";
-import EmptyState from "../atoms/empty.jsx";
+import EmptyState from "../common/EmptyState.jsx";
 
 const STATUS_STYLES = {
   active: "border-green-200 bg-green-100 text-green-700",
@@ -25,11 +25,6 @@ const STATUS_FILTER_OPTIONS = [
   { label: "Active", value: "active" },
   { label: "Paused", value: "paused" },
 ];
-
-const STATUS_SORT_ORDER = {
-  active: 0,
-  paused: 1,
-};
 
 export default function CampaignList() {
   const { currentUser } = useAuth();
@@ -153,18 +148,7 @@ export default function CampaignList() {
       const firstOrder = getCampaignOrder(firstCampaign);
       const secondOrder = getCampaignOrder(secondCampaign);
 
-      if (!usesSerialCampaignIds) {
-        return firstOrder - secondOrder;
-      }
-
-      const firstStatus = String(firstCampaign.status).toLowerCase();
-      const secondStatus = String(secondCampaign.status).toLowerCase();
-
-      const statusOrder =
-        (STATUS_SORT_ORDER[firstStatus] ?? 99) -
-        (STATUS_SORT_ORDER[secondStatus] ?? 99);
-
-      return statusOrder || firstOrder - secondOrder;
+      return firstOrder - secondOrder;
     });
   const canBulkDelete = isSuperAdmin && filteredCampaigns.length > 0;
 
@@ -180,7 +164,7 @@ export default function CampaignList() {
           {canCreateCampaign && (
             <Link
               to="/campaigns/new"
-              className="w-full rounded-lg bg-indigo-600 px-5 py-2 text-center text-white hover:bg-indigo-700 sm:w-auto"
+              className="w-full rounded-lg bg-emerald-600 px-5 py-2 text-center text-white hover:bg-emerald-700 sm:w-auto"
             >
               + Create Campaign
             </Link>
@@ -205,13 +189,13 @@ export default function CampaignList() {
           placeholder="Search Campaign..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         />
 
         <select
           value={platformFilter}
           onChange={(e) => setPlatformFilter(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-56"
+          className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-56"
           aria-label="Filter campaigns by platform"
         >
           <option value="all">All Platforms</option>
@@ -234,7 +218,7 @@ export default function CampaignList() {
               onClick={() => setStatusFilter(status.value)}
               className={`rounded-md px-3 py-2 text-sm font-semibold transition ${
                 isActive
-                  ? "bg-indigo-600 text-white shadow"
+                  ? "bg-emerald-600 text-white shadow"
                   : "text-gray-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-700"
               }`}
             >
@@ -271,7 +255,7 @@ export default function CampaignList() {
                       </p>
                       <Link
                         to={`/campaigns/${campaign.id}`}
-                        className="mt-1 block break-words text-base font-bold text-indigo-600 hover:underline"
+                        className="mt-1 block break-words text-base font-bold text-emerald-600 hover:underline"
                       >
                         {campaign.name}
                       </Link>
@@ -412,7 +396,7 @@ export default function CampaignList() {
                       </span>
                       <Link
                         to={`/campaigns/${campaign.id}`}
-                        className="block whitespace-normal break-words leading-snug text-indigo-600 transition hover:text-indigo-700 hover:underline"
+                        className="block whitespace-normal break-words leading-snug text-emerald-600 transition hover:text-emerald-700 hover:underline"
                       >
                         {campaign.name}
                       </Link>
@@ -534,3 +518,4 @@ export default function CampaignList() {
     </div>
   );
 }
+
