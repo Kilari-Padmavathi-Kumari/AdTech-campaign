@@ -80,18 +80,6 @@ export default function CampaignDetail() {
           className="mb-6 aspect-[8/3] w-full rounded-lg object-cover"
         />
 
-        <div className="min-w-0">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-gray-500 dark:text-slate-400">
-              About This Campaign
-            </p>
-            <p className="mt-1 max-w-full whitespace-pre-wrap break-words text-gray-900 [overflow-wrap:anywhere] dark:text-slate-100">
-              {campaign.description || "No campaign description provided."}
-            </p>
-          </div>
-
-        </div>
-
         <div className="mt-6 grid min-w-0 grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2">
           <div className="sm:col-start-1">
             <p className="text-sm font-semibold text-gray-500 dark:text-slate-400">Campaign ID</p>

@@ -59,6 +59,27 @@ export default function TopCampaignBarChart({ data }) {
 
     return (
       <g>
+        {isHovered && (
+          <g>
+            <rect
+              x={barX + barWidth / 2 - 38}
+              y={Math.max(y - 32, 0)}
+              width="76"
+              height="24"
+              rx="12"
+              fill="currentColor"
+              className="text-white drop-shadow-sm dark:text-slate-900"
+            />
+            <text
+              x={barX + barWidth / 2}
+              y={Math.max(y - 16, 16)}
+              textAnchor="middle"
+              className="fill-gray-700 text-xs font-bold dark:fill-slate-200"
+            >
+              {formatCurrency(payload.budgetValue)}
+            </text>
+          </g>
+        )}
         <Rectangle
           x={barX}
           y={y}

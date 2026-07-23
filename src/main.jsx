@@ -18,12 +18,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Toaster
             position="top-right"
             toastOptions={{
-              duration: 1800,
+              duration: 500,
               success: {
-                duration: 1800,
+                duration: 1000,
               },
               error: {
-                duration: 2500,
+                duration: 1500,
               },
               style: {
                 borderRadius: "8px",
