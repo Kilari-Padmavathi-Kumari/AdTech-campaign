@@ -1,5 +1,5 @@
 import { Trash2 } from "lucide-react";
-import { getRoleLabel, getUserLabel } from "../../lib/userDisplay.js";
+import { getRoleLabel, getUserLabel } from "../lib/userDisplay.js";
 import StatusLabel from "./StatusLabel.jsx";
 
 export default function UserAccessCard({

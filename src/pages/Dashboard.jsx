@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { PlusCircle } from "lucide-react";
 
-import { useCampaigns } from "../../hooks/useCampaigns.js";
-import { useAuth } from "../../auth/useAuth.js";
-import { formatCurrency } from "../../lib/formatter.js";
+import { useCampaigns } from "../hooks/useCampaigns.js";
+import { useAuth } from "../auth/useAuth.js";
+import { formatCurrency } from "../lib/formatter.js";
 
-import EmptyState from "../common/EmptyState.jsx";
-import TopCampaignBarChart from "../common/TopCampaignBarChart.jsx";
+import EmptyState from "../components/EmptyState.jsx";
+import TopCampaignBarChart from "../components/TopCampaignBarChart.jsx";
 
 export default function Dashboard() {
   const { campaigns } = useCampaigns();

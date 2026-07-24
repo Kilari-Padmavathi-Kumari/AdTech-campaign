@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import AddUserFormModal from "../common/AddUserFormModal.jsx";
+import AddUserFormModal from "../components/AddUserFormModal.jsx";
 
 export default function UserManagement() {
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);

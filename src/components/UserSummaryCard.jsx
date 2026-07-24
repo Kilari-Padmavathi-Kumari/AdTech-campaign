@@ -1,5 +1,5 @@
 import { Trash2 } from "lucide-react";
-import { getUserLabel } from "../../lib/userDisplay.js";
+import { getUserLabel } from "../lib/userDisplay.js";
 
 export default function UserSummaryCard({
   user,

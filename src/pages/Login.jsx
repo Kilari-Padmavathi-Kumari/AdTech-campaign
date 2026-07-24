@@ -3,40 +3,16 @@ import { Navigate, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
   AlertCircle,
-  Crown,
   Eye,
   EyeOff,
   Lock,
   Mail,
   Megaphone,
   UserRound,
-  Shield,
-  User,
 } from "lucide-react";
-import { useAuth } from "../../auth/useAuth.js";
+import { useAuth } from "../auth/useAuth.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const DEMO_ACCOUNTS = [
-  {
-    role: "User",
-    icon: User,
-    accent:
-      "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
-  },
-  {
-    role: "Admin",
-    icon: Shield,
-    accent:
-      "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400",
-  },
-  {
-    role: "Super Admin",
-    icon: Crown,
-    accent:
-      "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
-  },
-];
 
 export default function Login() {
   const { currentUser, isAuthenticated, login, signup } = useAuth();
@@ -198,7 +174,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => updateEmail(e.target.value)}
-                  placeholder="you@company.com"
+                  placeholder="you@adtech.com"
                   className={getInputClassName("email")}
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
@@ -275,30 +251,6 @@ export default function Login() {
           >
             {isSignup ? "Already have an account? Login" : "Create new user account"}
           </button>
-        </div>
-
-        <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 dark:bg-slate-900 dark:ring-white/10 sm:p-6">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
-            Demo Accounts
-          </p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {DEMO_ACCOUNTS.map((account) => {
-              const Icon = account.icon;
-              return (
-                <div
-                  key={account.role}
-                  className="flex flex-col items-start gap-2 rounded-xl border border-gray-200 bg-gray-50 p-3.5 dark:border-slate-800 dark:bg-slate-950"
-                >
-                  <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${account.accent}`}>
-                    <Icon size={18} />
-                  </span>
-                  <span className="block text-sm font-semibold text-gray-900 dark:text-slate-100">
-                    {account.role}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </div>

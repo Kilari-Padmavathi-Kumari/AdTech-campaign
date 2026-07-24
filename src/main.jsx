@@ -20,10 +20,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             toastOptions={{
               duration: 500,
               success: {
-                duration: 1000,
+                duration: 500,
               },
               error: {
-                duration: 1500,
+                duration: 1000,
               },
               style: {
                 borderRadius: "8px",

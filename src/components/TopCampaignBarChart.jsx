@@ -9,7 +9,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { formatCurrency } from "../../lib/formatter.js";
+import { formatCurrency } from "../lib/formatter.js";
 
 const tailwindColors = {
   emerald500: "#10b981",

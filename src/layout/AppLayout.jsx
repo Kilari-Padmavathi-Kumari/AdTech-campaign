@@ -8,9 +8,9 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
-import { useAuth } from "../../auth/useAuth.js";
-import { getUserInitial, getUserLabel } from "../../lib/userDisplay.js";
-import ThemeSwitcher from "../common/ThemeSwitcher.jsx";
+import { useAuth } from "../auth/useAuth.js";
+import { getUserInitial, getUserLabel } from "../lib/userDisplay.js";
+import ThemeSwitcher from "../components/ThemeSwitcher.jsx";
 
 export default function AppLayout() {
   const { currentUser, logout } = useAuth();

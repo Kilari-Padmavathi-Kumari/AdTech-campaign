@@ -1,13 +1,13 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import AppLayout from "../Components/layout/AppLayout.jsx";
-import AdminDashboard from "../Components/pages/AdminDashboard.jsx";
-import CampaignDetail from "../Components/pages/CampaignDetails.jsx";
-import CampaignList from "../Components/pages/CampaignList.jsx";
-import CreateCampaign from "../Components/pages/CreateCampaign.jsx";
-import Dashboard from "../Components/pages/Dashboard.jsx";
-import EditCampaign from "../Components/pages/EditCampaign.jsx";
-import Login from "../Components/pages/Login.jsx";
-import UserManagement from "../Components/pages/UserManagement.jsx";
+import AppLayout from "../layout/AppLayout.jsx";
+import AdminDashboard from "../pages/AdminDashboard.jsx";
+import CampaignDetail from "../pages/CampaignDetails.jsx";
+import CampaignList from "../pages/CampaignList.jsx";
+import CreateCampaign from "../pages/CreateCampaign.jsx";
+import Dashboard from "../pages/Dashboard.jsx";
+import EditCampaign from "../pages/EditCampaign.jsx";
+import Login from "../pages/Login.jsx";
+import UserManagement from "../pages/UserManagement.jsx";
 import { useAuth } from "../auth/useAuth.js";
 import { ProtectedRoute } from "./protectedRoute.jsx";
 

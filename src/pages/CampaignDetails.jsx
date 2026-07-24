@@ -1,10 +1,10 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Edit } from "lucide-react";
-import { useAuth } from "../../auth/useAuth.js";
-import { useCampaigns } from "../../hooks/useCampaigns.js";
-import { formatCurrency } from "../../lib/formatter.js";
-import { getUserLabel } from "../../lib/userDisplay.js";
-import { getBannerAsset } from "../../data/bannerAssets.js";
+import { useAuth } from "../auth/useAuth.js";
+import { useCampaigns } from "../hooks/useCampaigns.js";
+import { formatCurrency } from "../lib/formatter.js";
+import { getUserLabel } from "../lib/userDisplay.js";
+import { getBannerAsset } from "../data/bannerAssets.js";
 
 const STATUS_STYLES = {
   active: "bg-green-100 text-green-700",

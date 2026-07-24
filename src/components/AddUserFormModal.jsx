@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff, X } from "lucide-react";
 import toast from "react-hot-toast";
-import { useAuth } from "../../auth/useAuth.js";
+import { useAuth } from "../auth/useAuth.js";
 
 export default function AddUserFormModal({ onClose }) {
   const { addUser } = useAuth();

@@ -3,18 +3,18 @@ import { Link, useLocation } from "react-router-dom";
 import { PlusCircle, Search } from "lucide-react";
 import toast from "react-hot-toast";
 
-import { useAuth } from "../../auth/useAuth.js";
-import { useCampaigns } from "../../hooks/useCampaigns.js";
-import { formatCurrency } from "../../lib/formatter.js";
-import { getUserLabel } from "../../lib/userDisplay.js";
-import EmptyState from "../common/EmptyState.jsx";
-import DashboardStatCard from "../common/DashboardStatCard.jsx";
-import UserCampaignCard from "../common/UserCampaignCard.jsx";
-import UserSummaryCard from "../common/UserSummaryCard.jsx";
-import UserCampaignTable from "../common/UserCampaignTable.jsx";
-import UserSummaryTable from "../common/UserSummaryTable.jsx";
-import AddUserFormModal from "../common/AddUserFormModal.jsx";
-import TopCampaignBarChart from "../common/TopCampaignBarChart.jsx";
+import { useAuth } from "../auth/useAuth.js";
+import { useCampaigns } from "../hooks/useCampaigns.js";
+import { formatCurrency } from "../lib/formatter.js";
+import { getUserLabel } from "../lib/userDisplay.js";
+import EmptyState from "../components/EmptyState.jsx";
+import DashboardStatCard from "../components/DashboardStatCard.jsx";
+import UserCampaignCard from "../components/UserCampaignCard.jsx";
+import UserSummaryCard from "../components/UserSummaryCard.jsx";
+import UserCampaignTable from "../components/UserCampaignTable.jsx";
+import UserSummaryTable from "../components/UserSummaryTable.jsx";
+import AddUserFormModal from "../components/AddUserFormModal.jsx";
+import TopCampaignBarChart from "../components/TopCampaignBarChart.jsx";
 
 export default function AdminDashboard({ showAnalytics = true }) {
   const location = useLocation();

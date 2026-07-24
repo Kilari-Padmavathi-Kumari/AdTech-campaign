@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Edit, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
-import { useAuth } from "../../auth/useAuth.js";
-import { useCampaigns } from "../../hooks/useCampaigns.js";
-import { formatCurrency } from "../../lib/formatter.js";
-import { getBannerAsset } from "../../data/bannerAssets.js";
-import EmptyState from "../common/EmptyState.jsx";
+import { useAuth } from "../auth/useAuth.js";
+import { useCampaigns } from "../hooks/useCampaigns.js";
+import { formatCurrency } from "../lib/formatter.js";
+import { getBannerAsset } from "../data/bannerAssets.js";
+import EmptyState from "../components/EmptyState.jsx";
 
 const STATUS_STYLES = {
   active: "border-green-200 bg-green-100 text-green-700",
